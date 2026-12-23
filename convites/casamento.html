@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lia e Rafael (convite de exemplo)</title>
+<meta name="theme-color" content="#56633f">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Mulish:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+:root{--oliva:#56633f;--folha:#7d8c5c;--salvia:#dfe5d3;--branco:#fdfdf9;--tinta:#2f3626;--rosa:#e9b9b4;--cera:#8e3b46;--foco:#b4572f;--marcado:#56633f;--marcado-tx:#fdfdf9;--r:99px}
+body{font-family:Mulish,system-ui,sans-serif;color:var(--tinta);background:var(--branco)}
+h1,h2,h3{font-family:Italiana,Georgia,serif;font-weight:400}
+.btn{background:var(--oliva);color:var(--branco);border-radius:99px;font-weight:600}
+.btn.linha{background:transparent;color:var(--oliva);border:1.5px solid var(--oliva)}
+
+/* abertura: envelope com selo */
+.abertura{background:var(--oliva);color:var(--branco)}
+.abertura h2{font-size:2.3rem;max-width:12ch}
+.envelope{position:relative;width:min(330px,86vw);aspect-ratio:3/2;margin:70px 0 34px;perspective:900px}
+.envelope>*{position:absolute}
+.fundo{inset:0;background:#cbd3bb;border-radius:6px}
+.carta{left:6%;right:6%;top:8%;bottom:6%;background:var(--branco);color:var(--oliva);display:flex;flex-direction:column;align-items:center;padding-top:18px;font:400 2rem Italiana,serif;transition:transform 1s cubic-bezier(.77,0,.175,1) .65s;z-index:1}
+.bolso{inset:0;z-index:2;width:100%;height:100%}
+.aba{top:0;left:0;right:0;height:62%;z-index:3;transform-origin:top;transition:transform .7s cubic-bezier(.77,0,.175,1) .15s,z-index 0s linear .5s}
+.aba svg{width:100%;height:100%}
+.selo{left:50%;top:62%;width:78px;height:78px;margin:-39px 0 0 -39px;z-index:4;border:0;background:none;padding:0;border-radius:50%}
+.selo svg{width:100%;height:100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.selo .m{transition:transform .5s cubic-bezier(.23,1,.32,1),opacity .5s}
+.abrindo .selo{pointer-events:none}
+.abrindo .selo .m:first-of-type{transform:translate(-26px,10px) rotate(-24deg);opacity:0}
+.abrindo .selo .m:last-of-type{transform:translate(26px,10px) rotate(24deg);opacity:0}
+.abrindo .aba{transform:rotateX(180deg);z-index:0}
+.abrindo .carta{transform:translateY(-58%)}
+
+/* topo */
+.topo{min-height:100svh;text-align:center;padding:24px 8px 26px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.jardim{position:relative;width:min(400px,100%);margin:0 auto;aspect-ratio:360/620;display:flex;flex-direction:column;justify-content:center;padding:40px 14% 20px;font-size:.95rem}
+.jardim>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.topo h1{font-size:clamp(3.6rem,19vw,6rem);line-height:.9;color:var(--oliva)}
+.topo h1 span{display:block;font-size:.45em;margin:6px 0}
+.topo .quando{margin-top:18px}
+.ramo{stroke-dasharray:1;stroke-dashoffset:0}
+.aberto .ramo{animation:cresce 2.6s cubic-bezier(.77,0,.175,1) both}
+@keyframes cresce{from{stroke-dashoffset:1}}
+.aberto .folhas use{animation:brota .9s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--i)*.14s + .5s)}
+@keyframes brota{from{opacity:0;scale:.6}}
+.folhas use{transform-box:fill-box;transform-origin:center}
+
+section{padding:56px 24px;text-align:center;position:relative}
+section h2{font-size:2.7rem;color:var(--oliva);margin-bottom:12px}
+.verso{background:var(--salvia);font-style:italic;font-size:1.15rem}
+.foto{margin:0 auto 26px;width:min(320px,100%);border-radius:200px 200px 12px 12px;overflow:hidden;border:8px solid var(--branco);aspect-ratio:4/5}
+.foto img{width:100%;height:100%;object-fit:cover}
+[data-ver].foto img{transition:transform 2s cubic-bezier(.23,1,.32,1);transform:scale(1.14)}
+.foto.visto img{transform:scale(1)}
+
+.faltam{display:flex;justify-content:center;gap:6px}
+.faltam div{width:74px;padding:22px 0 14px;border-radius:99px;background:var(--salvia)}
+.faltam b{display:block;font:400 2.1rem/1 Italiana,serif;color:var(--oliva)}
+.faltam small{font-size:.8rem}
+
+.local{background:var(--oliva);color:var(--branco)}
+.local h2{color:var(--branco)}
+.mapa{width:100%;border-radius:20px;margin:18px 0}
+.local .btn{background:var(--branco);color:var(--oliva)}
+.local .btn.linha{background:transparent;color:var(--branco);border-color:var(--branco)}
+
+.resposta{background:var(--branco);border:1px solid var(--folha);outline:1px solid var(--folha);outline-offset:6px;padding:30px 20px;text-align:left}
+.resposta h2,.resposta>p{text-align:center}
+.resposta .campo{border:0;border-bottom:1.5px solid var(--oliva);background:transparent}
+.resposta .btn{width:100%;margin-top:6px}
+
+.lista{list-style:none;margin:22px 0;text-align:left}
+.lista li{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--salvia)}
+.lista svg{width:46px;height:46px;flex:none;color:var(--oliva);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lista b{display:block;font:400 1.5rem Italiana,serif}
+.pix{background:var(--salvia);border-radius:200px 200px 20px 20px;padding:48px 22px 26px}
+.pix code{display:block;margin:10px 0 18px;overflow-wrap:anywhere}
+.fim{text-align:center;padding:30px 20px 20px;font:400 2rem/1.2 Italiana,serif;color:var(--oliva)}
+.petala{position:fixed;z-index:15;top:-20px;width:14px;height:18px;border-radius:50% 0 50% 50%;background:var(--rosa);pointer-events:none}
+
+/* desktop */
+@media (min-width:900px){
+.tela>.topo{grid-column:2;justify-content:center;padding-bottom:90px}
+.tela>.verso{grid-column:3;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:32px 0 90px 20px;border-radius:24px}
+.verso p{max-width:38ch}
+.tela>section[aria-labelledby="t-cont"]{padding-block:72px}
+.faltam{gap:18px}.faltam div{width:120px}
+.tela>.local{grid-column:2;margin:0 20px;border-radius:24px}
+.tela>section[aria-labelledby="t-rsvp"]{grid-column:3;align-self:center}
+.lista{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pix{max-width:520px;margin-inline:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flor" viewBox="-20 -20 40 40"><g fill="#fff" stroke="#c9b8ab" stroke-width=".8"><ellipse cy="-9" rx="7" ry="10"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(72)"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(144)"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(216)"/><ellipse cy="-9" rx="7" ry="10" transform="rotate(288)"/></g><circle r="5" fill="#e0a83b"/></symbol>
+  <symbol id="rosa" viewBox="-20 -20 40 40"><circle r="17" fill="#e9b9b4"/><path d="M-10-4C-6-16 12-14 12 0S-4 14-8 4s10-14 12-4-4 8-6 4" fill="none" stroke="#b76f70" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="folha" viewBox="0 0 30 16"><path d="M0 8C8-3 22-1 30 8 22 17 8 19 0 8z" fill="#7d8c5c"/></symbol>
+</svg>
+
+<div id="abertura" class="abertura" data-ms="1900">
+  <h2>Chegou uma carta para você</h2>
+  <div class="envelope">
+    <div class="fundo"></div>
+    <div class="carta">Lia &amp; Rafael</div>
+    <svg class="bolso" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 150 112 300 0v200H0z" fill="#e6eadb"/><path d="M0 200 150 92l150 108" fill="#eef1e6"/></svg>
+    <div class="aba" aria-hidden="true"><svg viewBox="0 0 300 124" preserveAspectRatio="none"><path d="M0 0h300L156 120q-6 5-12 0z" fill="#d8dfca"/></svg></div>
+    <button class="selo" data-abrir aria-label="Romper o selo e abrir o convite">
+      <svg viewBox="0 0 80 80" overflow="visible">
+        <g class="m"><path d="M40 3C18 2 2 20 4 41s16 37 36 36l-5-18 9-16-8-18z" fill="#8e3b46"/><text x="24" y="49" font-family="Italiana,serif" font-size="27" fill="#f3d9d6" text-anchor="middle">L</text></g>
+        <g class="m"><path d="M40 3c23 0 37 17 36 38S61 78 40 77l-5-18 9-16-8-18z" fill="#8e3b46"/><text x="57" y="49" font-family="Italiana,serif" font-size="27" fill="#f3d9d6" text-anchor="middle">R</text></g>
+      </svg>
+    </button>
+  </div>
+  <p>Toque no selo para abrir</p>
+</div>
+
+<main id="convite" class="tela">
+  <div class="topo">
+    <div class="jardim">
+      <svg viewBox="0 0 360 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <path class="ramo" pathLength="1" d="M40 610C10 480 14 280 40 180 66 70 120 28 184 26" fill="none" stroke="#7d8c5c" stroke-width="2.5"/>
+        <path class="ramo" pathLength="1" d="M320 610c30-130 26-330 0-430C294 70 240 28 176 26" fill="none" stroke="#7d8c5c" stroke-width="2.5"/>
+        <g class="folhas">
+          <g transform="rotate(-50 30 478)"><use style="--i:1" href="#folha" x="14" y="470" width="34" height="18"/></g>
+          <g transform="rotate(40 40 388)"><use style="--i:2" href="#folha" x="24" y="380" width="34" height="18"/></g>
+          <g transform="rotate(-60 20 288)"><use style="--i:3" href="#folha" x="2" y="280" width="34" height="18"/></g>
+          <g transform="rotate(10 62 148)"><use style="--i:5" href="#folha" x="46" y="140" width="34" height="18"/></g>
+          <g transform="rotate(230 334 478)"><use style="--i:1" href="#folha" x="318" y="470" width="34" height="18"/></g>
+          <g transform="rotate(140 318 388)"><use style="--i:2" href="#folha" x="300" y="380" width="34" height="18"/></g>
+          <g transform="rotate(240 338 288)"><use style="--i:3" href="#folha" x="320" y="280" width="34" height="18"/></g>
+          <g transform="rotate(170 296 148)"><use style="--i:5" href="#folha" x="280" y="140" width="34" height="18"/></g>
+          <use style="--i:4" href="#rosa" x="14" y="198" width="54" height="54"/>
+          <use style="--i:7" href="#flor" x="56" y="78" width="46" height="46"/>
+          <use style="--i:9" href="#rosa" x="150" y="0" width="60" height="60"/>
+          <use style="--i:7" href="#flor" x="260" y="80" width="50" height="50"/>
+          <use style="--i:4" href="#rosa" x="300" y="206" width="46" height="46"/>
+          <use style="--i:2" href="#flor" x="4" y="540" width="62" height="62"/>
+          <use style="--i:3" href="#rosa" x="296" y="536" width="58" height="58"/>
+          <use style="--i:6" href="#flor" x="100" y="28" width="30" height="30"/>
+          <use style="--i:6" href="#flor" x="232" y="30" width="34" height="34"/>
+        </g>
+      </svg>
+      <p>Com a bênção de quem nos criou,</p>
+      <h1>Lia <span>e</span> Rafael</h1>
+      <p class="quando">convidam para o casamento<br><strong><span data-data="curta"></span> de <span data-data="ano"></span>, às <span data-data="hora"></span></strong></p>
+    </div>
+  </div>
+
+  <section class="verso">
+    <div class="foto" data-ver><img src="../img/casamento.jpg" alt="Mãos dos noivos com alianças sobre um buquê de rosas claras"></div>
+    <p>Depois de tantos cafés divididos, decidimos dividir a vida. Queremos você do nosso lado quando dissermos sim.</p>
+  </section>
+
+  <section aria-labelledby="t-cont">
+    <h2 id="t-cont">Até o sim, faltam</h2>
+    <div class="faltam"><div><b data-count="d">0</b><small>dias</small></div><div><b data-count="h">0</b><small>horas</small></div><div><b data-count="m">0</b><small>min</small></div><div><b data-count="s">0</b><small>seg</small></div></div>
+  </section>
+
+  <section class="local" aria-labelledby="t-onde">
+    <h2 id="t-onde">No jardim</h2>
+    <p><span data-data="semana"></span>, <span data-data="curta"></span><br>Cerimônia às <span data-data="hora"></span>, jantar em seguida</p>
+    <svg class="mapa" viewBox="0 0 320 180" aria-label="Desenho ilustrativo do caminho até o sítio" role="img">
+      <rect width="320" height="180" fill="#eef1e6"/>
+      <path d="M-10 150C70 160 80 90 150 96s70-50 180-60" fill="none" stroke="#cbd3bb" stroke-width="18"/>
+      <path d="M-10 150C70 160 80 90 150 96s40-20 70-34" fill="none" stroke="#56633f" stroke-width="2.5" stroke-dasharray="6 6"/>
+      <g fill="#7d8c5c"><circle cx="40" cy="50" r="18"/><circle cx="66" cy="62" r="13"/><circle cx="270" cy="130" r="20"/><circle cx="244" cy="142" r="13"/><circle cx="130" cy="150" r="11"/></g>
+      <path d="M220 24c-13 0-23 10-23 22 0 16 23 34 23 34s23-18 23-34c0-12-10-22-23-22z" fill="#8e3b46"/><circle cx="220" cy="46" r="8" fill="#eef1e6"/>
+      <rect x="134" y="84" width="172" height="24" rx="12" fill="#fdfdf9"/><text x="220" y="101" font-family="Italiana,serif" font-size="17" fill="#2f3626" text-anchor="middle">Sítio das Laranjeiras</text>
+    </svg>
+    <p>Estrada Imaginária, km 0, Cidade Exemplo</p>
+    <div class="btns" style="margin-top:18px"><button class="btn" data-mapa="google">Google Maps</button><button class="btn" data-mapa="waze">Waze</button><button class="btn linha" data-agenda>Salvar na agenda</button></div>
+  </section>
+
+  <section aria-labelledby="t-rsvp">
+    <div class="resposta">
+      <h2 id="t-rsvp">Carta de resposta</h2>
+      <p>Conte para nós até 20 dias antes.</p>
+      <form data-rsvp novalidate>
+        <label for="nome">Nome de quem responde</label>
+        <input class="campo" id="nome" name="nome" autocomplete="name">
+        <div class="escolha"><label><input type="radio" name="vai" value="sim" checked><span>Com alegria</span></label><label><input type="radio" name="vai" value="nao"><span>Não poderei</span></label></div>
+        <div class="quantos">
+          <div><span class="rot">Adultos</span><div class="step" data-step data-min="1"><button type="button" data-d="-1" aria-label="Menos um adulto">−</button><output data-campo="adulto(s)">1</output><button type="button" data-d="1" aria-label="Mais um adulto">+</button></div></div>
+          <div><span class="rot">Crianças</span><div class="step" data-step><button type="button" data-d="-1" aria-label="Menos uma criança">−</button><output data-campo="criança(s)">0</output><button type="button" data-d="1" aria-label="Mais uma criança">+</button></div></div>
+        </div>
+        <label for="recado">Restrição alimentar ou música que não pode faltar</label>
+        <input class="campo" id="recado" name="recado">
+        <p class="erro" role="alert"></p>
+        <button class="btn">Enviar resposta pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-pres">
+    <h2 id="t-pres">Presentes</h2>
+    <p>Estar com a gente já basta. Para quem quiser mimar o casal:</p>
+    <ul class="lista">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32l-3 20H11zM6 20h36M16 14c-3-3 3-5 0-9M24 14c-3-3 3-5 0-9M32 14c-3-3 3-5 0-9"/></svg><div><b>Cozinha</b>Panelas e louças em tons claros</div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 36V16h36v20M6 28h36M6 40v-4h36v4M12 28v-6h10v6M26 28v-6h10v6"/></svg><div><b>Casa</b>Roupa de cama e toalhas</div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 30l38-14-6 20-11-4-7 9v-13z M19 28l12-8"/></svg><div><b>Lua de mel</b>Uma cota para a viagem</div></li>
+    </ul>
+    <div class="pix"><h3 style="font-size:1.6rem">Pix dos noivos</h3><code>CHAVE-PIX-FICTICIA-DE-EXEMPLO</code><button class="btn" data-pix>Copiar chave</button></div>
+  </section>
+  <p class="fim">Esperamos você,<br>Lia e Rafael</p>
+</main>
+
+<script>window.FESTA={slug:'casamento-lia-rafael',tipo:'Casamento',titulo:'Casamento de Lia e Rafael',quando:[9,12,16,0],duracao:8,local:'Sítio das Laranjeiras',endereco:'Estrada Imaginária, km 0, Cidade Exemplo'};</script>
+<script src="../js/convite.js"></script>
+<script>
+document.querySelector('form[data-rsvp]').addEventListener('confirmado', e => {
+  if (!e.detail.vai || Convite.calmo) return;
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('i'); p.className = 'petala'; p.style.left = Math.random() * 100 + 'vw';
+    if (i % 3 === 0) p.style.background = '#c6cfb4';
+    document.body.append(p);
+    const x = Math.random() * 100 - 50;
+    p.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: `translate(${x}px,50vh) rotate(200deg)` }, { transform: `translate(${-x}px,105vh) rotate(420deg)` }], { duration: 2400 + Math.random() * 1400, delay: Math.random() * 500, fill: 'backwards' }).onfinish = () => p.remove();
+  }
+});
+</script>
+</body>
+</html>

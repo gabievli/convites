@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chá de fralda da Aurora (convite de exemplo)</title>
+<meta name="theme-color" content="#3f3a72">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+:root{--noite:#3f3a72;--lilas:#d9d0f5;--nevoa:#f3f0fd;--manteiga:#ffe39a;--pessego:#ffc6ae;--agua:#bfe5df;--tinta:#37325f;--foco:#d1497a;--marcado:#3f3a72;--marcado-tx:#fff;--r:20px}
+body{font-family:Quicksand,system-ui,sans-serif;font-weight:500;color:var(--tinta);background:var(--nevoa)}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;font-weight:600}
+.btn{background:var(--noite);color:#fff;border-radius:99px}
+.btn.claro{background:var(--manteiga);color:var(--tinta)}
+
+/* abertura: acender a lua */
+.abertura{background:var(--noite);color:#fff;justify-content:flex-start;padding-top:0;transition:background-color 1.2s ease,opacity .5s}
+.abertura h2{font-size:2rem;max-width:13ch;margin-top:18px}
+.abertura>svg{width:min(300px,80vw);height:auto;max-height:52svh;overflow:visible}
+.luz{opacity:0;transition:opacity .9s ease}
+.lua-c{fill:#8d88c4;transition:fill .7s ease}
+.cordao{transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.abrindo .cordao{transform:translateY(30px)}
+.abrindo .luz{opacity:1}
+.abrindo .lua-c{fill:#ffe39a}
+.abertura.abrindo{background:#6a62a8}
+.olho-f{opacity:1}.olho-a{opacity:0}
+.abrindo .olho-f{opacity:0;transition:opacity .2s .7s}.abrindo .olho-a{opacity:1;transition:opacity .2s .7s}
+
+.topo{min-height:100svh;text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 20px 30px;background:linear-gradient(var(--lilas),var(--nevoa))}
+.mobile{width:100%;max-width:420px;height:auto;overflow:visible}
+.pende{animation:pende 5s ease-in-out infinite alternate;transform-box:view-box}
+@keyframes pende{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.topo h1{font-size:clamp(3.6rem,19vw,6rem);line-height:.95;margin:8px 0 6px}
+.topo p{max-width:28ch;font-size:1.1rem}
+.topo .berco{width:min(300px,82%);height:auto;margin-top:18px}
+.topo .quando{margin-top:20px;font-weight:700;background:#fff;border-radius:99px;padding:10px 18px}
+
+section{padding:48px 20px;text-align:center}
+section h2{font-size:2rem;margin-bottom:14px}
+.cubos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 8px 8px 0}
+.cubo{aspect-ratio:1;border-radius:14px;background:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:7px 7px 0 color-mix(in srgb,var(--c),#37325f 28%);transition:transform .6s cubic-bezier(.23,1,.32,1)}
+.cubo b{font:600 clamp(1.5rem,8vw,2.3rem)/1 Fredoka,sans-serif}
+.cubo small{font-size:.75rem;font-weight:700}
+.cubo:nth-child(even){translate:0 -12px}
+.visto .cubo:nth-child(1){transform:rotate(-4deg)}.visto .cubo:nth-child(2){transform:rotate(3deg)}.visto .cubo:nth-child(3){transform:rotate(-2deg)}.visto .cubo:nth-child(4){transform:rotate(5deg)}
+
+.nuvem{background:#fff;border-radius:40px;padding:34px 20px 28px;position:relative;margin-top:30px}
+.nuvem::before,.nuvem::after{content:"";position:absolute;background:#fff;border-radius:50%;z-index:-1}
+.nuvem::before{width:120px;height:120px;top:-44px;left:14%}
+.nuvem::after{width:90px;height:90px;top:-30px;right:16%}
+.nuvem{isolation:isolate}
+.nuvem .btns{margin-top:18px}
+
+.tamanho{background:var(--agua)}
+.tamanho .campo{border:0;border-radius:99px;text-align:center;background:#fff}
+.fralda{width:170px;margin:18px auto 6px;transition:transform .4s cubic-bezier(.23,1,.32,1)}
+.resultado{font:600 1.35rem/1.3 Fredoka,sans-serif;min-height:2.6em}
+
+.varal{position:relative;margin:26px -8px 0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:30px 8px}
+.varal li{position:relative;padding-top:20px}
+.varal li::before{content:"";position:absolute;top:8px;left:-4px;right:-4px;height:2px;background:var(--tinta)}
+.varal li::after{content:"";position:absolute;top:0;left:50%;width:10px;height:24px;margin-left:-5px;border-radius:4px;background:#d99a5b}
+.varal svg{width:92px;height:92px;margin:0 auto 6px;transform-origin:50% 0;animation:pende 3.6s ease-in-out infinite alternate}
+.varal li:nth-child(even) svg{animation-delay:-1.8s}
+.varal b{display:block;font:600 1.1rem Fredoka,sans-serif}
+
+.resposta{background:#fff;border-radius:36px;padding:28px 20px;text-align:left;--erro:#a3001b}
+.resposta h2,.resposta>p{text-align:center}
+.resposta .campo{border:2px solid var(--lilas);border-radius:20px;background:var(--nevoa)}
+.resposta .btn{width:100%;margin-top:6px}
+
+.foto{width:100%;border-radius:36px;aspect-ratio:3/2;object-fit:cover;margin-bottom:28px}
+.pix{border:3px dotted var(--noite);border-radius:30px;padding:22px}
+.pix code{display:block;margin:10px 0 18px;overflow-wrap:anywhere}
+.fim{text-align:center;padding:10px 20px 30px;font:600 1.6rem/1.3 Fredoka,sans-serif}
+.estrela{position:fixed;z-index:15;bottom:-30px;width:24px;pointer-events:none}
+
+/* desktop */
+@media (min-width:900px){
+.topo{display:grid;grid-template-columns:1fr 1fr;align-content:center;column-gap:40px;padding:0 max(32px,calc(50% - 500px)) 90px}
+.topo>.mobile{grid-column:1/-1;justify-self:center}
+.topo>p,.topo>h1{grid-column:1;justify-self:center}
+.topo .berco{grid-column:2;grid-row:2/span 4;align-self:center;justify-self:center;width:min(420px,100%);margin:0}
+.tela>section[aria-labelledby="t-cont"]{grid-column:2}
+.tela>.tamanho{grid-column:3;align-self:center;margin:0 20px;border-radius:36px}
+.varal{grid-template-columns:repeat(4,1fr)}
+.tela>section[aria-labelledby="t-rsvp"]{grid-column:2}
+.tela>section[aria-labelledby="t-rsvp"]+section{grid-column:3;align-self:center}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="estrela" viewBox="0 0 40 40"><path d="m20 3 5 11 12 1-9 8 3 12-11-7-11 7 3-12-9-8 12-1z" fill="#ffd45e" stroke="#ffd45e" stroke-width="4" stroke-linejoin="round"/></symbol>
+  <symbol id="nuv" viewBox="0 0 70 44"><path d="M18 42a16 16 0 0 1-2-32 20 20 0 0 1 36 2 15 15 0 0 1 2 30z" fill="#fff"/><path d="M26 28q4 4 8 0M42 28q4 4 8 0" stroke="#37325f" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="urso" viewBox="0 0 80 90"><g fill="#c99a75"><circle cx="20" cy="18" r="13"/><circle cx="60" cy="18" r="13"/><circle cx="40" cy="36" r="28"/><ellipse cx="40" cy="70" rx="24" ry="20"/><circle cx="14" cy="64" r="9"/><circle cx="66" cy="64" r="9"/></g><g fill="#efd3bd"><circle cx="20" cy="18" r="6"/><circle cx="60" cy="18" r="6"/><ellipse cx="40" cy="46" rx="13" ry="10"/><ellipse cx="40" cy="72" rx="13" ry="12"/></g><g fill="#37325f"><circle cx="30" cy="34" r="3"/><circle cx="50" cy="34" r="3"/><ellipse cx="40" cy="42" rx="4" ry="3"/></g></symbol>
+</svg>
+
+<div id="abertura" class="abertura" data-ms="1700">
+  <svg viewBox="0 0 300 340">
+    <g class="luz"><circle cx="150" cy="160" r="140" fill="#fff0bd" opacity=".16"/><circle cx="150" cy="160" r="108" fill="#fff0bd" opacity=".2"/></g>
+    <path d="M150 0v82" stroke="#fff" stroke-width="2"/>
+    <circle class="lua-c" cx="150" cy="160" r="80"/>
+    <g fill="none" stroke="#37325f" stroke-width="5" stroke-linecap="round">
+      <path class="olho-f" d="M116 152q10 10 20 0M166 152q10 10 20 0"/>
+      <g class="olho-a"><circle cx="126" cy="154" r="4" fill="#37325f"/><circle cx="176" cy="154" r="4" fill="#37325f"/></g>
+      <path d="M134 188q17 14 34 0"/>
+    </g>
+    <g class="cordao"><path d="M196 226v66" stroke="#fff" stroke-width="2"/><use href="#estrela" x="176" y="286" width="40" height="40"/></g>
+  </svg>
+  <h2>Psiu... a Aurora vem aí</h2>
+  <p style="margin:8px 0 22px">Puxe o cordão para acender a lua.</p>
+  <button class="btn claro" data-abrir>Puxar o cordão</button>
+</div>
+
+<main id="convite" class="tela">
+  <div class="topo">
+    <svg class="mobile" viewBox="0 0 400 250" aria-hidden="true">
+      <path d="M200 0v30" stroke="#37325f" stroke-width="2"/>
+      <path d="M50 52Q200 8 350 52" stroke="#d99a5b" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <g class="pende" style="transform-origin:55px 52px"><path d="M55 52v62" stroke="#37325f" stroke-width="1.5"/><use href="#nuv" x="18" y="108" width="76" height="48"/></g>
+      <g class="pende" style="transform-origin:125px 36px;animation-delay:-2s"><path d="M125 36v126" stroke="#37325f" stroke-width="1.5"/><use href="#estrela" x="102" y="158" width="46" height="46"/></g>
+      <g class="pende" style="transform-origin:200px 30px;animation-delay:-1s"><path d="M200 30v78" stroke="#37325f" stroke-width="1.5"/><use href="#urso" x="160" y="104" width="80" height="90"/></g>
+      <g class="pende" style="transform-origin:275px 36px;animation-delay:-3.4s"><path d="M275 36v104" stroke="#37325f" stroke-width="1.5"/><path d="M285 138a28 28 0 1 0 14 44 24 24 0 0 1-14-44z" fill="#ffd45e"/></g>
+      <g class="pende" style="transform-origin:345px 52px;animation-delay:-4s"><path d="M345 52v44" stroke="#37325f" stroke-width="1.5"/><use href="#nuv" x="312" y="90" width="68" height="43"/></g>
+    </svg>
+    <p>Chá de fralda da</p>
+    <h1>Aurora</h1>
+    <p>Ela ainda está a caminho, mas a festa já tem data.</p>
+    <svg class="berco" viewBox="0 0 300 190" aria-hidden="true">
+      <ellipse cx="150" cy="176" rx="140" ry="12" fill="#cdc2ee"/>
+      <path d="M52 96c30-30 160-34 196 0v30H52z" fill="#bfe5df"/>
+      <circle cx="104" cy="92" r="30" fill="#ffd9c4"/><path d="M76 84c8-30 52-30 58-2-18 2-24-8-27-12-5 10-16 14-31 14z" fill="#8a5a44"/>
+      <path d="M90 96q6 5 12 0M112 96q6 5 12 0M101 108q6 4 12 0" fill="none" stroke="#37325f" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M118 104c40-22 100-18 130 4v18H118z" fill="#ffe39a"/>
+      <g fill="none" stroke="#d99a5b" stroke-width="9" stroke-linecap="round"><path d="M42 66v104M258 66v104M42 126h216M42 160q108 34 216 0"/><path d="M80 130v36M115 130v40M150 130v42M185 130v40M220 130v36" stroke-width="6"/></g>
+      <text x="238" y="66" font-family="Fredoka,sans-serif" font-weight="600" font-size="28" fill="#3f3a72">z z</text>
+    </svg>
+    <p class="quando"><span data-data="curta"></span>, às <span data-data="hora"></span></p>
+  </div>
+
+  <section aria-labelledby="t-cont">
+    <h2 id="t-cont">Faltam para o chá</h2>
+    <div class="cubos" data-ver>
+      <div class="cubo" style="--c:#ffc6ae"><b data-count="d">0</b><small>dias</small></div>
+      <div class="cubo" style="--c:#ffe39a"><b data-count="h">0</b><small>horas</small></div>
+      <div class="cubo" style="--c:#bfe5df"><b data-count="m">0</b><small>min</small></div>
+      <div class="cubo" style="--c:#d9d0f5"><b data-count="s">0</b><small>seg</small></div>
+    </div>
+    <div class="nuvem" style="margin-top:80px">
+      <h2>Onde vai ser</h2>
+      <p><strong>Salão Nuvem de Algodão</strong><br>Rua das Cantigas Inventadas, 000, Cidade Exemplo<br><span data-data="semana"></span>, <span data-data="curta"></span>, <span data-data="hora"></span></p>
+      <div class="btns"><button class="btn" data-mapa="google">Google Maps</button><button class="btn" data-mapa="waze">Waze</button><button class="btn claro" data-agenda>Salvar na agenda</button></div>
+    </div>
+  </section>
+
+  <section class="tamanho" aria-labelledby="t-tam">
+    <h2 id="t-tam">Qual fralda levar?</h2>
+    <label for="sobrenome" class="sr">Seu sobrenome</label>
+    <input class="campo" id="sobrenome" placeholder="Digite seu sobrenome" autocomplete="family-name">
+    <svg class="fralda" id="fralda" viewBox="0 0 170 130" aria-hidden="true"><path d="M10 14h150c0 66-30 104-75 104S10 80 10 14z" fill="#fff" stroke="#37325f" stroke-width="3" stroke-linejoin="round"/><path d="M10 14h150v22H10z" fill="#d9d0f5"/><rect x="2" y="18" width="34" height="16" rx="6" fill="#ffc6ae"/><rect x="134" y="18" width="34" height="16" rx="6" fill="#ffc6ae"/><text id="letra" x="85" y="84" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="44" fill="#37325f">?</text></svg>
+    <p class="resultado" id="resultado" role="status">De A a H: tamanho P. De I a P: M. De Q a Z: G.</p>
+    <p>Se quiser, leve também um pacote de lenços umedecidos.</p>
+  </section>
+
+  <section aria-labelledby="t-pres">
+    <h2 id="t-pres">Mimos para o varal</h2>
+    <p>Além das fraldas, só se o coração pedir:</p>
+    <ul class="varal">
+      <li><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M30 6h30l24 18-12 16-8-5v26q0 22-19 22T26 61V35l-8 5L6 24z" fill="#ffc6ae" stroke="#37325f" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 7q11 12 22 0" fill="none" stroke="#37325f" stroke-width="2.5"/></svg><b>Bodies</b>Tamanhos de 3 a 6 meses</li>
+      <li><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M34 6h28v48q0 14-14 24-12 9-24 0t-1-19q4-6 11-9z" fill="#bfe5df" stroke="#37325f" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 18h28" stroke="#37325f" stroke-width="2.5"/></svg><b>Meias</b>Os pés vivem gelados</li>
+      <li><svg viewBox="0 0 90 90" aria-hidden="true"><path d="M14 8h62v70q-8 8-16 0t-15 0-15 0-16 0z" fill="#ffe39a" stroke="#37325f" stroke-width="2.5" stroke-linejoin="round"/><path d="m45 24 4 9 10 1-7 7 2 10-9-6-9 6 2-10-7-7 10-1z" fill="#fff"/></svg><b>Mantinha</b>De algodão, bem macia</li>
+      <li><svg viewBox="0 0 80 90" aria-hidden="true"><use href="#urso"/></svg><b>Naninha</b>Que possa ir para a máquina</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-rsvp">
+    <div class="resposta">
+      <h2 id="t-rsvp">Você vem?</h2>
+      <p>Responda para separarmos o lanche.</p>
+      <form data-rsvp novalidate>
+        <label for="nome">Seu nome e sobrenome</label>
+        <input class="campo" id="nome" name="nome" autocomplete="name">
+        <div class="escolha"><label><input type="radio" name="vai" value="sim" checked><span>Vou, sim</span></label><label><input type="radio" name="vai" value="nao"><span>Não consigo</span></label></div>
+        <div class="quantos">
+          <div><span class="rot">Adultos</span><div class="step" data-step data-min="1"><button type="button" data-d="-1" aria-label="Menos um adulto">−</button><output data-campo="adulto(s)">1</output><button type="button" data-d="1" aria-label="Mais um adulto">+</button></div></div>
+          <div><span class="rot">Crianças</span><div class="step" data-step><button type="button" data-d="-1" aria-label="Menos uma criança">−</button><output data-campo="criança(s)">0</output><button type="button" data-d="1" aria-label="Mais uma criança">+</button></div></div>
+        </div>
+        <label for="recado">Um desejo para a Aurora (opcional)</label>
+        <textarea class="campo" id="recado" name="recado" rows="2"></textarea>
+        <p class="erro" role="alert"></p>
+        <button class="btn">Confirmar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <img class="foto" src="../img/fralda.jpg" alt="Casal de mãos dadas segurando um par de tênis de bebê" loading="lazy">
+    <div class="pix"><h3>Não dá para levar fralda? Tem pix.</h3><code>CHAVE-PIX-FICTICIA-DE-EXEMPLO</code><button class="btn" data-pix>Copiar chave</button></div>
+  </section>
+  <p class="fim">Até lá! Com carinho, a família da Aurora.</p>
+</main>
+
+<script>window.FESTA={slug:'cha-de-fralda-aurora',tipo:'Chá de fralda',titulo:'Chá de fralda da Aurora',quando:[6,6,16,0],duracao:3,local:'Salão Nuvem de Algodão',endereco:'Rua das Cantigas Inventadas, 000, Cidade Exemplo'};</script>
+<script src="../js/convite.js"></script>
+<script>
+(() => {
+  const campo = document.getElementById('sobrenome'), letra = document.getElementById('letra'), res = document.getElementById('resultado'), fralda = document.getElementById('fralda');
+  const regra = res.textContent;
+  campo.addEventListener('input', () => {
+    const l = campo.value.trim().normalize('NFD').replace(/[^A-Za-z]/g, '').charAt(0).toUpperCase();
+    const t = !l ? '?' : l <= 'H' ? 'P' : l <= 'P' ? 'M' : 'G';
+    if (letra.textContent !== t && !Convite.calmo) fralda.animate([{ transform: 'scale(.92) rotate(-4deg)' }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.23,1,.32,1)' });
+    letra.textContent = t;
+    res.textContent = l ? 'Sobrenome com ' + l + ': leve fralda tamanho ' + t + '.' : regra;
+  });
+  document.querySelector('form[data-rsvp]').addEventListener('confirmado', e => {
+    if (!e.detail.vai || Convite.calmo) return;
+    for (let i = 0; i < 28; i++) {
+      const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 40 40'); s.setAttribute('class', 'estrela'); s.innerHTML = '<use href="#estrela"/>';
+      s.style.left = Math.random() * 95 + 'vw'; document.body.append(s);
+      s.animate([{ transform: 'translateY(0) rotate(0)', opacity: 1 }, { transform: `translateY(-${60 + Math.random() * 50}vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }], { duration: 1600 + Math.random() * 1400, delay: Math.random() * 400, fill: 'both', easing: 'cubic-bezier(.23,1,.32,1)' }).onfinish = () => s.remove();
+    }
+  });
+})();
+</script>
+</body>
+</html>

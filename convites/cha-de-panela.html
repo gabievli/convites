@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chá de panela da Nina (convite de exemplo)</title>
+<meta name="theme-color" content="#c73a23">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+:root{--tomate:#c73a23;--menta:#a8dcc8;--mentaclara:#dff3ea;--manteiga:#ffd766;--petroleo:#0f4c4a;--leite:#fffdf6;--foco:#1747d1;--marcado:#0f4c4a;--marcado-tx:#fffdf6;--r:14px}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--petroleo);background:var(--mentaclara)}
+h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400}
+.btn{background:var(--tomate);color:#fff;border-radius:16px;border:2.5px solid var(--petroleo);box-shadow:0 4px 0 var(--petroleo)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--petroleo)}
+.btn.amarelo{background:var(--manteiga);color:var(--petroleo)}
+.azulejo{background-color:var(--leite);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M0 0h72v72H0z' fill='none' stroke='%23c9e4d9' stroke-width='3'/%3E%3Cg fill='%23a8dcc8'%3E%3Cpath d='M36 14q10 12 0 22-10-10 0-22zM36 58q-10-12 0-22 10 10 0 22zM14 36q12-10 22 0-10 10-22 0zM58 36q-12 10-22 0 10-10 22 0z'/%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='4' fill='%23ffd766'/%3E%3C/svg%3E")}
+
+/* abertura: tampa da panela */
+.abertura{color:var(--petroleo)}
+.abertura h2{font-size:2.1rem;max-width:12ch;background:var(--leite);padding:6px 14px;border-radius:14px}
+.abertura svg{width:min(330px,90vw);overflow:visible;margin:10px 0 20px}
+.tampa{transform-box:fill-box;transform-origin:50% 90%;animation:treme 2.4s ease-in-out infinite;transition:transform .9s cubic-bezier(.77,0,.175,1),opacity .9s}
+@keyframes treme{0%,70%,100%{transform:none}74%{transform:translateY(-6px) rotate(-3deg)}78%{transform:rotate(2deg)}82%{transform:translateY(-4px) rotate(-1deg)}86%{transform:none}}
+.abrindo .tampa{animation:none;transform:translate(90px,-230px) rotate(38deg);opacity:0}
+.vapor{opacity:0}
+.abrindo .vapor{animation:vapor 1.3s cubic-bezier(.23,1,.32,1) forwards}
+.abrindo .vapor:nth-of-type(2){animation-delay:.18s}.abrindo .vapor:nth-of-type(3){animation-delay:.34s}
+@keyframes vapor{0%{opacity:0;transform:translateY(20px)}40%{opacity:1}100%{opacity:0;transform:translateY(-120px)}}
+
+.topo{min-height:100svh;display:flex;flex-direction:column;text-align:center}
+.toldo{height:52px;background:repeating-linear-gradient(90deg,var(--tomate) 0 40px,var(--leite) 40px 80px)}
+.aba{height:20px;background:radial-gradient(circle at 20px 0,var(--tomate) 19px,transparent 20px) 0 0/80px 20px,radial-gradient(circle at 20px 0,var(--leite) 19px,transparent 20px) 40px 0/80px 20px}
+.topo .miolo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 20px 0}
+.topo h1{font-size:clamp(3rem,15vw,5rem);color:var(--tomate);line-height:1;text-shadow:3px 4px 0 var(--petroleo);margin:12px 0}
+.topo p{font-size:1.1rem;max-width:30ch;background:var(--leite);border-radius:12px;padding:4px 10px}
+.fogao{width:100%;margin-top:16px}
+.fumaca{animation:sobe 3s ease-in-out infinite;opacity:0}
+.fumaca:nth-of-type(2){animation-delay:1s}.fumaca:nth-of-type(3){animation-delay:2s}
+@keyframes sobe{0%{opacity:0;transform:translateY(14px)}50%{opacity:.9}100%{opacity:0;transform:translateY(-28px)}}
+
+section{padding:48px 20px;text-align:center}
+section h2{font-size:2rem;margin-bottom:12px;color:var(--tomate)}
+.timer{width:min(290px,80vw);aspect-ratio:1;margin:0 auto;border-radius:50%;background:var(--tomate);border:5px solid var(--petroleo);padding:20px;box-shadow:0 8px 0 var(--petroleo)}
+.timer div{position:relative;width:100%;height:100%;border-radius:50%;background:var(--leite);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.timer svg{position:absolute;inset:0;width:100%;height:100%}
+.timer b{font:400 4.6rem/1 Shrikhand,serif;color:var(--petroleo)}
+.resto{margin-top:24px;font-size:1.15rem;font-weight:700}
+
+.receita{background:var(--leite) repeating-linear-gradient(transparent 0 31px,#cfe3f5 31px 32px);border:2.5px solid var(--petroleo);border-radius:8px;padding:28px 20px;position:relative;rotate:-1deg;box-shadow:0 6px 0 rgba(15,76,74,.25)}
+.fita{position:absolute;top:-13px;left:50%;width:110px;height:26px;margin-left:-55px;background:var(--manteiga);opacity:.92;rotate:2deg}
+.receita .btns{margin-top:20px}
+
+.parede{background-color:var(--petroleo);background-image:radial-gradient(circle,#08302f 3px,transparent 4px);background-size:28px 28px;color:var(--leite)}
+.parede h2{color:var(--manteiga)}
+.ganchos{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.ganchos button{width:100%;height:100%;background:var(--leite);color:var(--petroleo);border:2.5px solid var(--leite);border-radius:16px;padding:14px 8px;transition:transform .16s cubic-bezier(.23,1,.32,1),background-color .2s}
+.ganchos button:active{transform:scale(.96)}
+.ganchos svg{width:64px;height:64px;margin:0 auto 6px;transform-origin:50% 4px;transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.ganchos button[aria-pressed="true"]{background:var(--manteiga);border-color:var(--manteiga)}
+.ganchos button[aria-pressed="true"] svg{animation:balanca 1s ease-out}
+@keyframes balanca{20%{transform:rotate(16deg)}45%{transform:rotate(-11deg)}70%{transform:rotate(5deg)}}
+@media (hover:hover){.ganchos button:hover svg{transform:rotate(7deg)}}
+.ganchos b{display:block;font:400 1.1rem Shrikhand,serif}
+.ganchos small{display:block;font-size:.82rem}
+
+.comanda{background:var(--leite);border:2.5px solid var(--petroleo);border-radius:20px 20px 0 0;padding:26px 20px 30px;text-align:left;--erro:#a3001b;position:relative}
+.comanda::after{content:"";position:absolute;left:-2.5px;right:-2.5px;top:100%;height:14px;background:linear-gradient(135deg,var(--leite) 50%,transparent 50%) 0 0/20px 14px,linear-gradient(225deg,var(--leite) 50%,transparent 50%) 0 0/20px 14px}
+.comanda h2,.comanda>p{text-align:center}
+.comanda .campo{border:2px solid var(--petroleo);border-radius:14px;background:#fff}
+.comanda .btn{width:100%;margin-top:6px}
+
+.foto{width:100%;height:260px;object-fit:cover;border:8px solid var(--leite);border-radius:6px;rotate:1.5deg;box-shadow:0 8px 20px rgba(15,76,74,.3);margin-bottom:30px}
+.pix{background:var(--manteiga);border:2.5px solid var(--petroleo);border-radius:24px;padding:22px}
+.pix code{display:block;margin:10px 0 18px;overflow-wrap:anywhere}
+.fim{text-align:center;padding:10px 20px 30px;font:400 1.7rem/1.3 Shrikhand,serif;color:var(--tomate)}
+
+/* desktop */
+@media (min-width:900px){
+.topo .miolo{display:grid;grid-template-columns:1fr 1fr;align-content:center;align-items:center;column-gap:48px;padding:20px max(32px,calc(50% - 520px)) 90px}
+.topo .miolo>div,.topo .miolo>p{grid-column:1;justify-self:center}
+.topo h1{font-size:5.5rem}
+.fogao{grid-column:2;grid-row:1/3;margin:0}
+.tela>section[aria-labelledby="t-cont"]{grid-column:2;align-self:center}
+.tela>section[aria-labelledby="t-onde"]{grid-column:3;align-self:center}
+.tela>.parede{border-radius:28px;margin:24px 0}
+.ganchos{grid-template-columns:repeat(3,1fr)}
+.tela>section[aria-labelledby="t-rsvp"]{grid-column:2}
+.tela>section[aria-labelledby="t-rsvp"]+section{grid-column:3;align-self:center}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="panela" viewBox="0 0 64 64"><path d="M12 26h40v22a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z" fill="#c73a23"/><path d="M12 30H4v8h8M52 30h8v8h-8" fill="none" stroke="#0f4c4a" stroke-width="4"/><path d="M10 24h44" stroke="#0f4c4a" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="18" r="4" fill="#0f4c4a"/></symbol>
+  <symbol id="pote" viewBox="0 0 64 64"><rect x="14" y="18" width="36" height="40" rx="8" fill="#a8dcc8" stroke="#0f4c4a" stroke-width="3"/><rect x="18" y="8" width="28" height="10" rx="3" fill="#c73a23"/><rect x="22" y="30" width="20" height="14" rx="3" fill="#fffdf6"/></symbol>
+  <symbol id="pano" viewBox="0 0 64 64"><path d="M14 8h36v48l-6-4-6 4-6-4-6 4-6-4-6 4z" fill="#ffd766" stroke="#0f4c4a" stroke-width="3" stroke-linejoin="round"/><path d="M14 20h36M14 28h36M28 8v44" stroke="#c73a23" stroke-width="3"/></symbol>
+  <symbol id="colher" viewBox="0 0 64 64"><g fill="#c78a4d" stroke="#0f4c4a" stroke-width="2.5"><path d="M19 6c-8 0-11 9-9 16s6 8 6 14l-2 22h10l-2-22c0-6 5-7 6-14S27 6 19 6z"/><path d="M39 6h14v22l-4 8 2 22H41l2-22-4-8z"/></g><path d="M43 12v12M49 12v12" stroke="#0f4c4a" stroke-width="2.5"/></symbol>
+  <symbol id="chaleira" viewBox="0 0 64 64"><path d="M12 36c0-24 40-24 40 0l-2 20H14z" fill="#a8dcc8" stroke="#0f4c4a" stroke-width="3"/><path d="M20 20c2-18 22-18 24 0M52 36q10-2 8-16" fill="none" stroke="#0f4c4a" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="frigideira" viewBox="0 0 64 64"><circle cx="26" cy="38" r="22" fill="#0f4c4a"/><circle cx="26" cy="38" r="15" fill="#fffdf6"/><circle cx="26" cy="38" r="7" fill="#ffd766"/><path d="m42 22 18-18" stroke="#c73a23" stroke-width="7" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="abertura" class="abertura azulejo" data-ms="1400">
+  <h2>Tem coisa boa no fogo</h2>
+  <svg viewBox="0 0 300 240" aria-hidden="true">
+    <g fill="none" stroke="#7fb8a5" stroke-width="10" stroke-linecap="round"><path class="vapor" d="M100 100q-24-24 0-46t0-46"/><path class="vapor" d="M150 96q-24-24 0-46t0-46"/><path class="vapor" d="M200 100q-24-24 0-46t0-46"/></g>
+    <path d="M52 118h196v76a30 30 0 0 1-30 30H82a30 30 0 0 1-30-30z" fill="#c73a23" stroke="#0f4c4a" stroke-width="6"/>
+    <path d="M52 136H22v26h30M248 136h30v26h-30" fill="none" stroke="#0f4c4a" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M74 140v52" stroke="#ff8a70" stroke-width="10" stroke-linecap="round"/>
+    <text x="150" y="182" text-anchor="middle" font-family="Shrikhand,serif" font-size="40" fill="#fffdf6">Nina</text>
+    <g class="tampa"><path d="M46 120c10-52 198-52 208 0z" fill="#a8dcc8" stroke="#0f4c4a" stroke-width="6" stroke-linejoin="round"/><path d="M130 82c-4-26 44-26 40 0" fill="#ffd766" stroke="#0f4c4a" stroke-width="6"/></g>
+  </svg>
+  <button class="btn" data-abrir>Levantar a tampa</button>
+</div>
+
+<main id="convite" class="tela">
+  <div class="topo azulejo">
+    <div class="toldo" aria-hidden="true"></div><div class="aba" aria-hidden="true"></div>
+    <div class="miolo">
+      <div><h1>Chá da Nina</h1><p>A casa nova já tem chave. Falta encher a cozinha.</p></div>
+      <p style="margin-top:14px"><strong><span data-data="curta"></span>, às <span data-data="hora"></span></strong></p>
+      <svg class="fogao" viewBox="0 0 400 240" aria-hidden="true">
+        <g fill="none" stroke="#7fb8a5" stroke-width="7" stroke-linecap="round"><path class="fumaca" d="M120 62q-16-16 0-30t0-28"/><path class="fumaca" d="M140 62q-16-16 0-30t0-28"/><path class="fumaca" d="M160 62q-16-16 0-30t0-28"/></g>
+        <use href="#panela" x="70" y="42" width="140" height="140"/>
+        <use href="#chaleira" x="226" y="68" width="112" height="112"/>
+        <rect x="24" y="166" width="352" height="80" rx="10" fill="#fffdf6" stroke="#0f4c4a" stroke-width="5"/>
+        <g fill="#c73a23"><circle cx="90" cy="204" r="13"/><circle cx="150" cy="204" r="13"/><circle cx="250" cy="204" r="13"/><circle cx="310" cy="204" r="13"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <section aria-labelledby="t-cont">
+    <h2 id="t-cont">Timer do forno</h2>
+    <div class="timer"><div>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="#0f4c4a" stroke-width="4" stroke-dasharray="1 8.42" pathLength="282.6"/><g id="ponteiro"><path d="M50 4v13" stroke="#c73a23" stroke-width="4" stroke-linecap="round"/></g></svg>
+      <b data-count="d">0</b><span>dias</span>
+    </div></div>
+    <p class="resto">e <span data-count="h">00</span>h <span data-count="m">00</span>min <span data-count="s">00</span>s</p>
+  </section>
+
+  <section aria-labelledby="t-onde">
+    <div class="receita"><span class="fita" aria-hidden="true"></span>
+      <h2 id="t-onde">Receita da tarde</h2>
+      <p>Junte amigas, café passado e bolo de fubá.<br>Deixe no fogo baixo por três horas.</p>
+      <p style="margin-top:16px"><strong>Casa da Tia Exemplo</strong><br>Rua do Alecrim Inventado, 000, Cidade Exemplo<br><span data-data="semana"></span>, <span data-data="curta"></span>, <span data-data="hora"></span></p>
+      <div class="btns"><button class="btn amarelo" data-mapa="google">Google Maps</button><button class="btn amarelo" data-mapa="waze">Waze</button><button class="btn" data-agenda>Salvar na agenda</button></div>
+    </div>
+  </section>
+
+  <section class="parede" aria-labelledby="t-pres">
+    <h2 id="t-pres">Lista da cozinha</h2>
+    <p>Toque no que você vai levar. A escolha entra na sua confirmação.</p>
+    <ul class="ganchos">
+      <li><button type="button" aria-pressed="false" data-item="Panela"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#panela"/></svg><b>Panela</b><small>Inox ou esmaltada</small></button></li>
+      <li><button type="button" aria-pressed="false" data-item="Frigideira"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#frigideira"/></svg><b>Frigideira</b><small>Antiaderente, 24 cm</small></button></li>
+      <li><button type="button" aria-pressed="false" data-item="Potes"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#pote"/></svg><b>Potes</b><small>De vidro, com tampa</small></button></li>
+      <li><button type="button" aria-pressed="false" data-item="Panos de prato"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#pano"/></svg><b>Panos de prato</b><small>Quanto mais cor, melhor</small></button></li>
+      <li><button type="button" aria-pressed="false" data-item="Utensílios"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#colher"/></svg><b>Utensílios</b><small>Madeira ou silicone</small></button></li>
+      <li><button type="button" aria-pressed="false" data-item="Chaleira"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#chaleira"/></svg><b>Chaleira</b><small>Para o café de todo dia</small></button></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="t-rsvp">
+    <div class="comanda">
+      <h2 id="t-rsvp">Anota meu pedido</h2>
+      <p id="pedido">Nenhum item escolhido ainda.</p>
+      <form data-rsvp novalidate>
+        <label for="nome">Seu nome</label>
+        <input class="campo" id="nome" name="nome" autocomplete="name">
+        <div class="escolha"><label><input type="radio" name="vai" value="sim" checked><span>Vou, sim</span></label><label><input type="radio" name="vai" value="nao"><span>Não vou dar conta</span></label></div>
+        <div class="quantos" style="grid-template-columns:1fr"><div><span class="rot">Pessoas (contando você)</span><div class="step" data-step data-min="1"><button type="button" data-d="-1" aria-label="Menos uma pessoa">−</button><output data-campo="pessoa(s)">1</output><button type="button" data-d="1" aria-label="Mais uma pessoa">+</button></div></div></div>
+        <input type="hidden" name="recado">
+        <p class="erro" role="alert"></p>
+        <button class="btn">Confirmar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <img class="foto" src="../img/panela.jpg" alt="Colheres de madeira entalhadas" loading="lazy">
+    <div class="pix"><h3>Prefere contribuir com um pix?</h3><code>CHAVE-PIX-FICTICIA-DE-EXEMPLO</code><button class="btn" data-pix>Copiar chave</button></div>
+  </section>
+  <p class="fim">Vem que o café está passando!</p>
+</main>
+
+<script>window.FESTA={slug:'cha-de-panela-nina',tipo:'Chá de panela',titulo:'Chá de panela da Nina',quando:[4,11,15,30],duracao:3,local:'Casa da Tia Exemplo',endereco:'Rua do Alecrim Inventado, 000, Cidade Exemplo'};</script>
+<script src="../js/convite.js"></script>
+<script>
+(() => {
+  const botoes = [...document.querySelectorAll('[data-item]')];
+  const campo = document.querySelector('input[name="recado"]');
+  botoes.forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+    const l = botoes.filter(x => x.getAttribute('aria-pressed') === 'true').map(x => x.dataset.item);
+    campo.value = l.length ? 'vou levar ' + l.join(', ') : '';
+    document.getElementById('pedido').textContent = l.length ? 'Você vai levar: ' + l.join(', ') + '.' : 'Nenhum item escolhido ainda.';
+    Convite.avisar(l.length ? l.length + (l.length > 1 ? ' itens anotados' : ' item anotado') + ' para a confirmação.' : 'Lista vazia.');
+  }));
+  const p = document.getElementById('ponteiro');
+  p.style.transformOrigin = '50px 50px';
+  const girar = () => { p.style.transform = 'rotate(' + (new Date().getSeconds() * 6) + 'deg)'; };
+  girar(); setInterval(girar, 1000);
+})();
+</script>
+</body>
+</html>

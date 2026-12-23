@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Missão Bento: 6 anos (convite de exemplo)</title>
+<meta name="theme-color" content="#14123f">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+:root{--ceu:#14123f;--ceu2:#2a2378;--lua:#fff3c4;--fogo:#ff7a2f;--menta:#63e6c4;--rosa:#ff6fa5;--papel:#fdfbff;--foco:#63e6c4;--marcado:#ff7a2f;--marcado-tx:#1b0c00}
+body{font-family:Nunito,system-ui,sans-serif;font-weight:500;color:var(--papel);background:var(--ceu)}
+h1,h2,h3{font-family:'Lilita One',system-ui,sans-serif;font-weight:400;letter-spacing:.01em}
+.ceu{position:fixed;inset:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 20px 30px,#fff 98%,transparent),radial-gradient(1px 1px at 130px 90px,#fff 98%,transparent),radial-gradient(2px 2px at 200px 170px,var(--lua) 98%,transparent),radial-gradient(1px 1px at 60px 210px,#fff 98%,transparent);background-size:240px 250px;animation:pisca 5s ease-in-out infinite alternate}
+@keyframes pisca{from{opacity:.45}to{opacity:1}}
+.btn{border-radius:99px;background:var(--fogo);color:#1b0c00;font-weight:800;box-shadow:0 5px 0 #b8481a}
+.btn:active{box-shadow:0 2px 0 #b8481a;transform:translateY(3px)}
+.btn.claro{background:var(--menta);box-shadow:0 5px 0 #25977c}
+
+/* abertura: plataforma de lançamento */
+.abertura{background:linear-gradient(#14123f 40%,#3b2c8f);color:var(--papel)}
+.abertura h2{font-size:clamp(2rem,10vw,2.8rem);max-width:12ch}
+.abertura .nave{width:min(190px,48vw);margin:18px auto;transform-origin:50% 100%}
+.fumaca{position:absolute;left:50%;bottom:-40px;width:520px;margin-left:-260px;opacity:0;transform:translateY(120px) scale(.9)}
+.tres{position:absolute;top:44%;left:0;right:0;font:400 11rem 'Lilita One';color:var(--lua);opacity:0;pointer-events:none;text-shadow:0 6px 0 rgba(0,0,0,.3)}
+.abertura:not(.abrindo) .fumaca{display:none}
+.abrindo .pre{opacity:0;transition:opacity .2s}
+.abrindo .tres{animation:num .6s cubic-bezier(.23,1,.32,1) both}
+.abrindo .tres:nth-of-type(2){animation-delay:.6s}.abrindo .tres:nth-of-type(3){animation-delay:1.2s}
+@keyframes num{0%{opacity:0;transform:scale(1.5)}30%{opacity:1;transform:scale(1)}90%{opacity:1}100%{opacity:0;transform:scale(.9)}}
+.abrindo .nave{animation:treme .12s linear 14 , sobe 1s cubic-bezier(.6,0,.9,.4) 1.8s forwards}
+@keyframes treme{50%{transform:translateX(3px) rotate(.6deg)}}
+@keyframes sobe{to{transform:translateY(-110vh) scale(.85)}}
+.abrindo .fumaca{animation:nuvem 1.2s cubic-bezier(.23,1,.32,1) 1.5s forwards}
+@keyframes nuvem{to{opacity:1;transform:none}}
+.chama{transform-box:fill-box;transform-origin:50% 0;animation:chama .18s ease-in-out infinite alternate}
+@keyframes chama{to{transform:scaleY(1.25)}}
+
+/* topo */
+.topo{min-height:100svh;justify-content:center;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 20px 0;position:relative}
+.topo h1{font-size:clamp(3.4rem,17vw,5.6rem);line-height:.92;text-shadow:0 6px 0 #0a0926}
+.topo h1 b{display:block;font-weight:400;font-size:2.1em;color:var(--fogo)}
+.topo p{font-size:1.1rem;max-width:30ch;margin-top:8px}
+.cena{width:100%;margin:-10px 0 0}
+.flutua{animation:flutua 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes flutua{50%{transform:translateY(-10px) rotate(4deg)}}
+.orbita{animation:gira 14s linear infinite;transform-origin:200px 150px}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+section{padding:48px 20px;position:relative;text-align:center}
+section h2{font-size:2.2rem;margin-bottom:12px}
+.rota{width:60px;height:110px;margin:0 auto;color:var(--menta)}
+.rota path{stroke-dasharray:3 12;animation:anda 1.2s linear infinite}
+@keyframes anda{to{stroke-dashoffset:-30}}
+
+.painel{background:var(--ceu2);border:3px solid #6e66d6;border-radius:32px;padding:26px 16px}
+.relogio{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mostrador{aspect-ratio:1;border-radius:50%;background:var(--ceu);border:3px dashed var(--menta);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.mostrador b{font:400 clamp(1.5rem,8vw,2.4rem)/1 'Lilita One';color:var(--lua)}
+.mostrador small{font-size:.72rem;font-weight:800}
+
+.planeta{width:110px;margin:0 auto -28px;position:relative;z-index:1}
+.cartao{background:var(--papel);color:#1d1a4d;border-radius:32px;padding:40px 20px 26px;--erro:#b3002d}
+.cartao .quando{font:400 2rem/1.15 'Lilita One';margin-bottom:6px}
+.cartao .btns{margin-top:18px}
+
+.passagem{background:var(--papel);color:#1d1a4d;border-radius:24px;overflow:hidden;text-align:left;--erro:#b3002d}
+.passagem header{background:var(--menta);padding:20px;text-align:center}
+.passagem header h2{margin:0}
+.passagem form{padding:6px 20px 22px;border-top:4px dashed var(--ceu)}
+.passagem .campo{border:2px solid #1d1a4d;border-radius:12px;background:#fff}
+.passagem .btn{width:100%;margin-top:6px}
+
+.presentes{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:26px 12px;margin:22px 0}
+.presentes li svg{width:96px;height:96px;margin:0 auto 8px;animation:flutua 6s ease-in-out infinite}
+.presentes li:nth-child(even) svg{animation-delay:-3s}
+.presentes b{display:block;font:400 1.25rem 'Lilita One';color:var(--lua)}
+.presentes span{font-size:.9rem;display:block}
+.pix{margin-top:26px;border:3px dashed #6e66d6;border-radius:24px;padding:20px}
+.pix code{display:block;margin:8px 0 16px;overflow-wrap:anywhere;color:var(--menta)}
+.fim{text-align:center;padding:40px 20px 20px}
+.fim p{font:400 1.8rem 'Lilita One'}
+
+.confete{position:fixed;z-index:15;top:-20px;width:10px;height:16px;border-radius:3px;pointer-events:none}
+
+/* desktop */
+@media (min-width:900px){
+.topo{display:grid;grid-template-columns:1fr 1fr;align-content:center;column-gap:48px;padding:40px max(32px,calc(50% - 520px)) 90px}
+.topo>p,.topo>h1{grid-column:1;justify-self:center}
+.cena{grid-column:2;grid-row:1/4;align-self:center;margin:0}
+.tela>section[aria-labelledby="t-cont"]{width:100%;max-width:760px;justify-self:center}
+.rota{display:none}
+.tela>section[aria-labelledby="t-onde"]{grid-column:2;align-self:center}
+.tela>section[aria-labelledby="t-rsvp"]{grid-column:3}
+.presentes{grid-template-columns:repeat(4,1fr)}
+.pix{max-width:520px;margin-inline:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="foguete" viewBox="0 0 160 300">
+    <path class="chama" d="M58 224q22 76 22 76s22-38 22-76z" fill="#ffd34d"/>
+    <path class="chama" d="M68 224q12 44 12 44s12-22 12-44z" fill="#ff7a2f"/>
+    <path d="M44 150 6 214q-6 26 8 32l36-30zM116 150l38 64q6 26-8 32l-36-30z" fill="#ff6fa5"/>
+    <path d="M80 4C40 42 34 98 40 160l12 64h56l12-64c6-62 0-118-40-156z" fill="#fdfbff"/>
+    <path d="M80 4C62 21 52 40 46 62h68C108 40 98 21 80 4z" fill="#ff7a2f"/>
+    <rect x="46" y="190" width="68" height="14" fill="#63e6c4"/>
+    <circle cx="80" cy="112" r="34" fill="#2a2378" stroke="#63e6c4" stroke-width="8"/>
+    <path d="M58 124c0-34 44-34 44 0q-22 18-44 0z" fill="#f4c29a"/>
+    <path d="M57 113c-2-26 42-32 47-2-12 1-20-4-24-11-4 8-12 13-23 13z" fill="#5a2f1c"/>
+    <circle cx="72" cy="118" r="3" fill="#2b1a12"/><circle cx="90" cy="118" r="3" fill="#2b1a12"/>
+    <path d="M73 127q8 7 16 0" fill="none" stroke="#2b1a12" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M62 94q8-9 20-9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+  </symbol>
+  <symbol id="planeta" viewBox="0 0 120 90">
+    <circle cx="60" cy="45" r="32" fill="#ff6fa5"/><path d="M33 30q27 10 54 0M30 55q30 12 60 0" stroke="#d84b84" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="60" cy="47" rx="56" ry="14" fill="none" stroke="#fff3c4" stroke-width="6" stroke-dasharray="120 62" stroke-dashoffset="-6" transform="rotate(-9 60 47)"/>
+  </symbol>
+</svg>
+<div class="ceu" aria-hidden="true"></div>
+
+<div id="abertura" class="abertura" data-ms="2700">
+  <div class="pre"><h2>Chegou uma missão para você</h2></div>
+  <svg class="nave" viewBox="0 0 160 300" aria-hidden="true"><use href="#foguete"/></svg>
+  <span class="tres" aria-hidden="true">3</span><span class="tres" aria-hidden="true">2</span><span class="tres" aria-hidden="true">1</span>
+  <div class="pre"><button class="btn" data-abrir>Lançar o foguete</button></div>
+  <svg class="fumaca" viewBox="0 0 520 220" aria-hidden="true"><g fill="#efeaff"><circle cx="90" cy="180" r="80"/><circle cx="190" cy="150" r="90"/><circle cx="290" cy="170" r="100"/><circle cx="400" cy="160" r="85"/><circle cx="470" cy="200" r="70"/><rect y="180" width="520" height="40"/></g></svg>
+</div>
+
+<main id="convite" class="tela">
+  <div class="topo">
+    <p>Tripulação, atenção!</p>
+    <h1>Bento faz <b>6</b></h1>
+    <p>Vai ter decolagem, caça aos meteoros e bolo de outro planeta.</p>
+    <svg class="cena" viewBox="0 0 400 300" aria-hidden="true">
+      <g class="orbita"><circle cx="330" cy="150" r="12" fill="#63e6c4"/><circle cx="336" cy="146" r="4" fill="#25977c"/></g>
+      <svg x="14" y="20" width="110" height="82" viewBox="0 0 120 90" class="flutua"><use href="#planeta"/></svg>
+      <circle cx="200" cy="560" r="330" fill="#cfc8f2"/>
+      <g fill="#a89fe0"><ellipse cx="100" cy="270" rx="34" ry="10"/><ellipse cx="290" cy="262" rx="24" ry="8"/><ellipse cx="220" cy="290" rx="46" ry="11"/></g>
+      <g class="flutua"><svg x="140" y="30" width="120" height="225" viewBox="0 0 160 300"><use href="#foguete"/></svg></g>
+      <path d="M62 236v-46" stroke="#fdfbff" stroke-width="4" stroke-linecap="round"/><path d="M64 190h42l-10 12 10 12H64z" fill="#ff7a2f"/>
+    </svg>
+  </div>
+
+  <section aria-labelledby="t-cont">
+    <div class="painel">
+      <h2 id="t-cont">Decolagem em</h2>
+      <div class="relogio">
+        <div class="mostrador"><b data-count="d">0</b><small>dias</small></div>
+        <div class="mostrador"><b data-count="h">0</b><small>horas</small></div>
+        <div class="mostrador"><b data-count="m">0</b><small>min</small></div>
+        <div class="mostrador"><b data-count="s">0</b><small>seg</small></div>
+      </div>
+    </div>
+  </section>
+  <svg class="rota" viewBox="0 0 60 110" aria-hidden="true"><path d="M30 0q34 30 0 55T30 110" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+
+  <section aria-labelledby="t-onde">
+    <svg class="planeta" viewBox="0 0 120 90" aria-hidden="true"><use href="#planeta"/></svg>
+    <div class="cartao">
+      <h2 id="t-onde">Base de lançamento</h2>
+      <p class="quando"><span data-data="semana"></span>, <span data-data="curta"></span></p>
+      <p>às <span data-data="hora"></span>, no <strong>Espaço Cometa</strong><br>Alameda das Estrelas, 000, Cidade Exemplo</p>
+      <div class="btns"><button class="btn" data-mapa="google">Google Maps</button><button class="btn claro" data-mapa="waze">Waze</button></div>
+      <div class="btns"><button class="btn claro" data-agenda>Salvar na agenda</button></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-rsvp">
+    <div class="passagem">
+      <header><h2 id="t-rsvp">Cartão de embarque</h2><p>Confirme quem vai na nave</p></header>
+      <form data-rsvp novalidate>
+        <label for="nome">Nome do astronauta ou da família</label>
+        <input class="campo" id="nome" name="nome" autocomplete="name" placeholder="Ex.: Família Exemplo">
+        <div class="escolha"><label><input type="radio" name="vai" value="sim" checked><span>Vou embarcar</span></label><label><input type="radio" name="vai" value="nao"><span>Fico na Terra</span></label></div>
+        <div class="quantos">
+          <div><span class="rot">Adultos</span><div class="step" data-step data-min="1"><button type="button" data-d="-1" aria-label="Menos um adulto">−</button><output data-campo="adulto(s)">1</output><button type="button" data-d="1" aria-label="Mais um adulto">+</button></div></div>
+          <div><span class="rot">Crianças</span><div class="step" data-step><button type="button" data-d="-1" aria-label="Menos uma criança">−</button><output data-campo="criança(s)">0</output><button type="button" data-d="1" aria-label="Mais uma criança">+</button></div></div>
+        </div>
+        <label for="recado">Recado para o Bento (opcional)</label>
+        <textarea class="campo" id="recado" name="recado" rows="2"></textarea>
+        <p class="erro" role="alert"></p>
+        <button class="btn">Confirmar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-pres">
+    <h2 id="t-pres">Carga útil: ideias de presente</h2>
+    <p>Sua presença já é o melhor presente. Se quiser trazer algo:</p>
+    <ul class="presentes">
+      <li><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#2a2378"/><path d="M22 28q14-7 26 3 12-10 26-3v40q-14-6-26 3-12-9-26-3z" fill="#fdfbff"/><path d="M48 31v40" stroke="#ff7a2f" stroke-width="4"/></svg><b>Livros</b><span>De planetas e bichos</span></li>
+      <li><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#2a2378"/><g fill="#63e6c4"><rect x="24" y="46" width="24" height="24" rx="4"/><rect x="50" y="46" width="24" height="24" rx="4" fill="#ff6fa5"/><rect x="37" y="21" width="24" height="24" rx="4" fill="#ffd34d"/></g></svg><b>Blocos de montar</b><span>Para construir naves</span></li>
+      <li><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#2a2378"/><path d="M34 26 18 36l8 14 8-4v26h28V46l8 4 8-14-16-10c-4 10-24 10-28 0z" fill="#ff7a2f"/></svg><b>Roupas</b><span>Ele veste tamanho 8</span></li>
+      <li><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="46" fill="#2a2378"/><g stroke-width="10" stroke-linecap="round"><path d="M28 70 44 30" stroke="#ff6fa5"/><path d="m48 72 2-48" stroke="#ffd34d"/><path d="M68 70 56 30" stroke="#63e6c4"/></g></svg><b>Arte</b><span>Tintas, giz e papel</span></li>
+    </ul>
+    <div class="pix"><h3>Prefere enviar um pix?</h3><code>CHAVE-PIX-FICTICIA-DE-EXEMPLO</code><button class="btn claro" data-pix>Copiar chave</button></div>
+  </section>
+
+  <div class="fim"><svg class="planeta" viewBox="0 0 120 90" aria-hidden="true" style="margin-bottom:8px"><use href="#planeta"/></svg><p>Câmbio, desligo. Te esperamos!</p></div>
+</main>
+
+<script>window.FESTA={slug:'missao-bento',tipo:'Aniversário',titulo:'Aniversário de 6 anos do Bento',quando:[5,15,15,0],duracao:4,local:'Espaço Cometa',endereco:'Alameda das Estrelas, 000, Cidade Exemplo'};</script>
+<script src="../js/convite.js"></script>
+<script>
+document.querySelector('form[data-rsvp]').addEventListener('confirmado', e => {
+  if (!e.detail.vai || Convite.calmo) return;
+  const cores = ['#ff7a2f','#63e6c4','#ff6fa5','#fff3c4'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('i'); c.className = 'confete';
+    c.style.left = Math.random() * 100 + 'vw'; c.style.background = cores[i % 4]; document.body.append(c);
+    c.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: `translate(${Math.random() * 120 - 60}px,105vh) rotate(${Math.random() * 720}deg)` }], { duration: 1400 + Math.random() * 1200, delay: Math.random() * 300, fill: 'forwards' }).onfinish = () => c.remove();
+  }
+});
+</script>
+</body>
+</html>

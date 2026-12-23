@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formatura da Helena (convite de exemplo)</title>
+<meta name="theme-color" content="#4a0d22">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+:root{--vinho:#4a0d22;--veludo:#7d1736;--noite:#1c0710;--ouro:#e2bd6b;--ouro2:#a97f2f;--marfim:#f7efe0;--foco:#7fd4ff;--marcado:#4a0d22;--marcado-tx:#f7efe0;--r:2px}
+body{font-family:Jost,system-ui,sans-serif;color:var(--marfim);background:var(--noite)}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:500}
+.btn{background:var(--ouro);color:#2a0712;border-radius:2px;outline:1px solid var(--ouro);outline-offset:3px}
+.btn.linha{background:transparent;color:inherit;border:1px solid currentColor;outline:0}
+
+/* abertura: cortina */
+.abertura{background:var(--noite);padding:0}
+.cortina{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#3d0a1b 0,#8e1c3f 26px,#a32449 34px,#58102a 58px,#3d0a1b 70px);transition:transform 1.5s cubic-bezier(.77,0,.175,1)}
+.cortina.e{left:0;transform-origin:left}.cortina.d{right:0;transform-origin:right}
+.abrindo .cortina.e{transform:translateX(-88%) skewY(-5deg) scaleX(.6)}
+.abrindo .cortina.d{transform:translateX(88%) skewY(5deg) scaleX(.6)}
+.bando{position:absolute;top:0;left:0;right:0;height:70px;z-index:2;background:radial-gradient(circle at 50% 0,#8e1c3f 62%,transparent 64%) 0 0/90px 70px repeat-x,#4a0d22;background-position:0 0;border-top:8px solid var(--ouro2)}
+.convocacao{position:relative;z-index:1;background:var(--marfim);color:var(--vinho);padding:30px 26px;width:min(300px,82vw);border:1px solid var(--ouro2);outline:6px solid var(--marfim);box-shadow:0 30px 60px rgba(0,0,0,.6);transition:opacity .4s ease,transform .6s cubic-bezier(.23,1,.32,1)}
+.convocacao h2{font-size:2rem;margin:8px 0 18px;font-style:italic}
+.abrindo .convocacao{opacity:0;transform:scale(1.08)}
+.abertura.abrindo{background:transparent;transition:background .4s,opacity .5s}
+
+/* topo: letreiro */
+.topo{min-height:100svh;text-align:center;padding:40px 18px 0;display:flex;flex-direction:column;align-items:center;position:relative;background:radial-gradient(ellipse 80% 55% at 50% 34%,#8a1b3d,var(--noite) 75%)}
+.arco{width:min(360px,100%);border:2px solid var(--ouro);border-bottom:0;border-radius:200px 200px 0 0;padding:10px 10px 0;margin-top:28px;flex:1;display:flex;margin-bottom:86px;border-bottom:2px solid var(--ouro)}
+.arco>div{flex:1;border-bottom:1px solid var(--ouro2)!important;margin-bottom:10px;border:1px solid var(--ouro2);border-bottom:0;border-radius:200px 200px 0 0;padding:58px 14px 0}
+.topo h1{font-size:clamp(3.8rem,19vw,5.8rem);font-weight:700;font-optical-sizing:none;font-variation-settings:"opsz" 18;line-height:.95;color:var(--ouro);margin:6px 0}
+.topo .curso{font:italic 500 1.35rem 'Bodoni Moda'}
+.topo .quando{margin-top:14px;font-size:1.05rem}
+.diploma{width:220px;margin:20px auto 0;overflow:visible}
+.sem-desenho>div{display:flex;flex-direction:column;justify-content:center;padding-bottom:30px}
+.capelo{animation:capelo 6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes capelo{50%{transform:translateY(-12px) rotate(-6deg)}}
+.lapis{stroke-dasharray:600;stroke-dashoffset:0}
+.aberto .lapis{animation:traco 2.4s cubic-bezier(.77,0,.175,1) both}
+@keyframes traco{from{stroke-dashoffset:600}}
+
+section{padding:56px 22px;text-align:center;position:relative}
+section h2{font-size:2.3rem;color:var(--ouro);margin-bottom:8px}
+.filete{width:150px;margin:0 auto 22px;color:var(--ouro2)}
+
+.lampadas{border:2px solid var(--ouro2);padding:14px;background:var(--vinho)}
+.lampadas .miolo{background:var(--marfim);color:var(--vinho);padding:18px 8px;display:grid;grid-template-columns:repeat(4,1fr)}
+.luzes{display:flex;justify-content:space-between;margin:-4px 0 8px}
+.luzes.b{margin:8px 0 -4px}
+.luzes i{width:9px;height:9px;border-radius:50%;background:#fff2b8;box-shadow:0 0 8px 2px rgba(255,220,120,.8);animation:lamp 1.4s steps(2,jump-none) infinite}
+.luzes i:nth-child(even){animation-delay:.7s}
+@keyframes lamp{from{opacity:1}to{opacity:.25}}
+.miolo b{display:block;font:800 clamp(1.7rem,9vw,2.7rem)/1 'Bodoni Moda'}
+.miolo small{font-size:.85rem}
+
+.programa{background:var(--marfim);color:var(--vinho);padding:38px 24px;border-top:10px double var(--ouro2);border-bottom:10px double var(--ouro2)}
+.programa h2{color:var(--vinho)}
+.atos{list-style:none;text-align:left;margin:20px 0}
+.atos li{display:flex;align-items:baseline;gap:8px;padding:10px 0}
+.atos li::after{content:"";order:2;flex:1;border-bottom:2px dotted var(--ouro2);min-width:16px}
+.atos b{order:3;font:800 1.15rem 'Bodoni Moda'}
+
+.ingresso{background:var(--marfim);color:var(--vinho);--erro:#a3001b;text-align:left;border-radius:8px}
+.ingresso .canhoto{padding:22px;text-align:center;border-bottom:3px dashed var(--vinho);position:relative}
+.ingresso .canhoto::before,.ingresso .canhoto::after{content:"";position:absolute;bottom:-14px;width:26px;height:26px;border-radius:50%;background:var(--noite)}
+.ingresso .canhoto::before{left:-13px}.ingresso .canhoto::after{right:-13px}
+.ingresso h2{color:var(--vinho);margin:0}
+.ingresso form{padding:8px 20px 24px}
+.ingresso .campo{border:0;border-bottom:2px solid var(--vinho);background:#fffaf0;border-radius:0}
+.ingresso .btn{width:100%;background:var(--vinho);color:var(--marfim);outline-color:var(--vinho);margin-top:8px}
+.quantos.um{grid-template-columns:1fr}
+.carimbo{position:absolute;right:14px;top:12px;width:92px;height:92px;border:3px solid #a3001b;color:#a3001b;border-radius:50%;display:grid;place-items:center;font:800 .95rem 'Bodoni Moda';rotate:-14deg;background:rgba(247,239,224,.92);animation:carimbo .35s cubic-bezier(.23,1,.32,1) both}
+@keyframes carimbo{from{opacity:0;transform:scale(1.8)}}
+
+.mimos{list-style:none;margin:6px 0 26px}
+.mimos li{padding:18px 0;border-bottom:1px solid var(--ouro2)}
+.mimos b{display:block;font:italic 500 1.5rem 'Bodoni Moda';color:var(--ouro)}
+.pix{border:1px solid var(--ouro2);outline:1px solid var(--ouro2);outline-offset:5px;padding:22px}
+.pix code{display:block;margin:10px 0 18px;overflow-wrap:anywhere;color:var(--ouro)}
+.fim{padding:30px 20px;text-align:center;font:italic 500 1.6rem 'Bodoni Moda';color:var(--ouro)}
+.voa{position:fixed;z-index:15;bottom:-60px;width:52px;pointer-events:none}
+
+/* desktop */
+@media (min-width:900px){
+.topo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);column-gap:64px;padding:48px max(32px,calc(50% - 500px)) 90px}
+.topo>p{align-self:center;text-align:left;font:italic 500 3.2rem/1.2 'Bodoni Moda',serif;color:var(--marfim);text-wrap:balance}
+.arco{margin:0}
+.tela>section[aria-labelledby="t-cont"]{width:100%;max-width:760px;justify-self:center}
+.tela>.programa{grid-column:2;margin:0 20px;align-self:center}
+.tela>section[aria-labelledby="t-rsvp"]{grid-column:3}
+.mimos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pix{max-width:520px;margin-inline:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="capelo" viewBox="0 0 120 90"><path d="M32 46v24c16 14 40 14 56 0V46L60 60z" fill="#2b2230"/><path d="M60 8 4 34l56 26 56-26z" fill="#3b3142" stroke="#e2bd6b" stroke-width="2"/><path d="M60 34 98 46v26" fill="none" stroke="#e2bd6b" stroke-width="3"/><path d="M92 70h12l3 18H89z" fill="#e2bd6b"/><circle cx="60" cy="34" r="5" fill="#e2bd6b"/></symbol>
+  <symbol id="filete" viewBox="0 0 150 20"><path d="M0 10h55M95 10h55M75 1l9 9-9 9-9-9z M59 10h3M88 10h3" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol>
+</svg>
+
+<div id="abertura" class="abertura" data-ms="1500">
+  <div class="cortina e" aria-hidden="true"></div><div class="cortina d" aria-hidden="true"></div>
+  <div class="bando" aria-hidden="true"></div>
+  <div class="convocacao">
+    <svg viewBox="0 0 120 90" width="90" style="margin:auto" aria-hidden="true"><use href="#capelo"/></svg>
+    <h2>Você está na lista</h2>
+    <button class="btn" data-abrir>Abrir as cortinas</button>
+  </div>
+</div>
+
+<main id="convite" class="tela">
+  <div class="topo">
+    <p data-t="frase">Depois de cinco anos, dez maquetes e muito café</p>
+    <div class="arco"><div>
+      <p class="curso">a formatura de</p>
+      <h1 data-t="nome">Helena</h1>
+      <p class="curso" data-t="curso">Arquitetura e Urbanismo</p>
+      <p class="quando"><span data-data="numero"></span>, às <span data-data="hora"></span></p>
+      <svg class="diploma" viewBox="0 0 220 170" aria-hidden="true">
+        <svg class="capelo" x="55" y="0" width="110" height="82" viewBox="0 0 120 90"><use href="#capelo"/></svg>
+        <path class="lapis" d="M20 165V110h40V82h34v83M94 165V96h36l30 30v39M160 165v-24h40v24M8 165h204M32 122h16M32 138h16M70 98h12M70 116h12M70 134h12M106 134h16v31" fill="none" stroke="#e2bd6b" stroke-width="2"/>
+      </svg>
+    </div></div>
+  </div>
+
+  <section aria-labelledby="t-cont">
+    <h2 id="t-cont">A sessão começa em</h2>
+    <svg class="filete" viewBox="0 0 150 20" aria-hidden="true"><use href="#filete"/></svg>
+    <div class="lampadas">
+      <div class="luzes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="miolo">
+        <div><b data-count="d">0</b><small>dias</small></div><div><b data-count="h">0</b><small>horas</small></div><div><b data-count="m">0</b><small>min</small></div><div><b data-count="s">0</b><small>seg</small></div>
+      </div>
+      <div class="luzes b" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="programa" aria-labelledby="t-prog">
+    <h2 id="t-prog">Programa da noite</h2>
+    <p><span data-data="semana"></span>, <span data-data="curta"></span></p>
+    <ul class="atos"><li>Recepção e fotos<b>20h</b></li><li>Brinde da formanda<b>21h</b></li><li>Jantar<b>21h30</b></li><li>Pista aberta<b>23h</b></li></ul>
+    <p><strong data-t="local">Salão Aurora de Exemplo</strong><br><span data-t="endereco">Avenida Imaginária, 000, Cidade Exemplo</span><br>Traje: <span data-t="traje">esporte fino</span></p>
+    <div class="btns" style="margin-top:20px"><button class="btn linha" data-mapa="google">Google Maps</button><button class="btn linha" data-mapa="waze">Waze</button><button class="btn linha" data-agenda>Salvar na agenda</button></div>
+  </section>
+
+  <section aria-labelledby="t-rsvp">
+    <div class="ingresso">
+      <div class="canhoto"><h2 id="t-rsvp">Seu ingresso</h2><p>Confirme sua presença</p></div>
+      <form data-rsvp novalidate>
+        <label for="nome">Seu nome</label>
+        <input class="campo" id="nome" name="nome" autocomplete="name">
+        <div class="escolha"><label><input type="radio" name="vai" value="sim" checked><span>Estarei lá</span></label><label><input type="radio" name="vai" value="nao"><span>Não poderei</span></label></div>
+        <div class="quantos um"><div><span class="rot">Lugares (contando você)</span><div class="step" data-step data-min="1"><button type="button" data-d="-1" aria-label="Menos um lugar">−</button><output data-campo="lugar(es)">1</output><button type="button" data-d="1" aria-label="Mais um lugar">+</button></div></div></div>
+        <p class="erro" role="alert"></p>
+        <button class="btn">Confirmar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-pres">
+    <h2 id="t-pres">Para celebrar</h2>
+    <svg class="filete" viewBox="0 0 150 20" aria-hidden="true"><use href="#filete"/></svg>
+    <ul class="mimos">
+      <li><b>Um livro com dedicatória</b>De arquitetura, arte ou viagem</li>
+      <li><b>Material de desenho</b>Cadernos, canetas técnicas, aquarela</li>
+      <li><b>Cota da viagem</b>Para conhecer os prédios que estudou</li>
+    </ul>
+    <div class="pix"><h3>Pix da viagem</h3><code data-t="pix">CHAVE-PIX-FICTICIA-DE-EXEMPLO</code><button class="btn" data-pix>Copiar chave</button></div>
+  </section>
+  <p class="fim" data-t="fim">Aplausos são bem-vindos.</p>
+</main>
+
+<script>window.FESTA={slug:'formatura-helena',tipo:'Formatura',titulo:'Formatura da Helena',quando:[3,20,20,0],duracao:6,local:'Salão Aurora de Exemplo',endereco:'Avenida Imaginária, 000, Cidade Exemplo'};</script>
+<script>
+// Convite de cliente: troca os textos pelos de dados.js.
+(() => {
+  const D = window.DADOS; if (!D) return;
+  document.title = D.titulo;
+  document.querySelectorAll('[data-t]').forEach(e => { if (D[e.dataset.t] != null) e.textContent = D[e.dataset.t]; });
+  const lista = (sel, itens, criar) => { const ul = document.querySelector(sel); ul.replaceChildren(...itens.map(criar)); ul.hidden = !itens.length; };
+  const el = (tag, texto) => { const n = document.createElement(tag); n.textContent = texto; return n; };
+  lista('.atos', D.programa || [], ([nome, hora]) => { const li = el('li', nome); li.append(el('b', hora)); return li; });
+  lista('.mimos', D.presentes || [], ([titulo, texto]) => { const li = el('li', ''); li.append(el('b', titulo), texto); return li; });
+  if (!D.pix) document.querySelector('.pix').hidden = true;
+  if (!D.desenhoDePredios) {
+    document.querySelector('.lapis').setAttribute('visibility', 'hidden');
+    document.querySelector('.diploma').setAttribute('viewBox', '0 0 220 90');
+    document.querySelector('.arco').classList.add('sem-desenho');
+  }
+  const h = document.querySelector('.topo h1');
+  if (D.nome.length > 7) h.style.fontSize = 'min(' + (130 / D.nome.length).toFixed(1) + 'vw, ' + (34 / D.nome.length).toFixed(1) + 'rem)';
+})();
+</script>
+<script src="../js/convite.js"></script>
+<script>
+document.querySelector('form[data-rsvp]').addEventListener('confirmado', e => {
+  const topo = document.querySelector('.canhoto'); topo.querySelector('.carimbo')?.remove();
+  if (!e.detail.vai) return;
+  topo.insertAdjacentHTML('beforeend', '<span class="carimbo" aria-hidden="true">Presença</span>');
+  if (Convite.calmo) return;
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 120 90'); s.setAttribute('class', 'voa'); s.innerHTML = '<use href="#capelo"/>';
+    s.style.left = Math.random() * 90 + 'vw'; document.body.append(s);
+    const alto = 40 + Math.random() * 45, giro = Math.random() * 500 - 250;
+    s.animate([{ transform: 'translateY(0)', easing: 'cubic-bezier(.2,.7,.4,1)' }, { transform: `translateY(-${alto}vh) rotate(${giro / 2}deg)`, easing: 'cubic-bezier(.6,0,.8,.4)' }, { transform: `translateY(80px) rotate(${giro}deg)` }], { duration: 1800, delay: Math.random() * 250, fill: 'backwards' }).onfinish = () => s.remove();
+  }
+});
+</script>
+</body>
+</html>

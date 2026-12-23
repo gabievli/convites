@@ -1,0 +1,82 @@
+/* Só o que é funcional e igual em todos os convites. A aparência fica em cada página. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-padding-bottom: 90px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html.lacrado { overflow: hidden; }
+body { line-height: 1.55; overflow-x: clip; -webkit-font-smoothing: antialiased; padding-bottom: 76px; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3 { line-height: 1.08; text-wrap: balance; }
+h1[tabindex="-1"]:focus { outline: none; }
+p { text-wrap: pretty; }
+[hidden] { display: none !important; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--foco, #ffb000); outline-offset: 3px; }
+::selection { background: var(--foco, #ffb000); color: #111; }
+input, textarea, select { font-size: 16px; caret-color: currentColor; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.tela { max-width: 520px; margin: 0 auto; position: relative; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 22px; border: 0; text-decoration: none; font-weight: 700; transition: transform 160ms cubic-bezier(.23,1,.32,1), filter 160ms ease; }
+.btn:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .btn:hover { filter: brightness(1.08); } }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.abertura { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: safe center; text-align: center; padding: 24px 24px 90px; overflow: hidden auto; transition: opacity 500ms ease; }
+.abertura > * { flex-shrink: 0; }
+@media (max-height: 700px) {
+  .abertura .nave { width: auto !important; height: 34svh; }
+  .abertura > svg:not(.nave, .fumaca) { max-height: 38svh !important; }
+  .abertura h2 { font-size: 1.6rem !important; }
+  .abertura .envelope { margin: 48px 0 20px; }
+}
+.abertura.abrindo { overflow: hidden; }
+.abertura.foi { opacity: 0; pointer-events: none; }
+
+form label, .rot { display: block; font-weight: 700; font-size: .9rem; margin: 16px 0 6px; text-align: left; }
+.campo { width: 100%; padding: 13px 14px; }
+.escolha { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.escolha label { margin: 0; position: relative; text-align: center; }
+.escolha input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.escolha span { display: block; padding: 12px 6px; border: 2px solid currentColor; border-radius: var(--r, 12px); }
+.escolha input:checked + span { background: var(--marcado); color: var(--marcado-tx); border-color: var(--marcado); }
+.escolha input:focus-visible + span { outline: 3px solid var(--foco, #ffb000); outline-offset: 2px; }
+.quantos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.step { display: flex; align-items: center; justify-content: space-between; border: 2px solid currentColor; border-radius: var(--r, 12px); }
+.step button { width: 46px; height: 46px; border: 0; background: none; font-size: 1.5rem; line-height: 1; }
+.step button:disabled { opacity: .3; cursor: default; }
+.step button:active:not(:disabled) { transform: scale(.9); }
+.step output { font-weight: 800; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.erro { color: var(--erro, #a3001b); font-weight: 700; min-height: 1.4em; margin-top: 8px; }
+[data-count] { font-variant-numeric: tabular-nums; }
+
+.barra { position: fixed; z-index: 30; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(500px, calc(100% - 20px)); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px; border-radius: 99px; background: #fff; color: #161a2e; font: 700 14px/1.2 system-ui, sans-serif; box-shadow: 0 8px 28px rgba(0,0,0,.32); }
+.barra a { color: inherit; text-decoration: none; padding: 12px 14px; border-radius: 99px; white-space: nowrap; }
+.barra .quero { background: #2340c9; color: #fff; }
+.barra span { font-weight: 500; font-size: 12px; color: #555b75; text-align: center; }
+
+.demo { margin: auto; width: min(360px, calc(100% - 32px)); border: 0; border-radius: 20px; padding: 0; background: #fff; color: #161a2e; font: 16px/1.5 system-ui, sans-serif; }
+.demo::backdrop { background: rgba(10,12,30,.65); }
+.demo[open] { animation: entra 240ms cubic-bezier(.23,1,.32,1); }
+.demo-in { padding: 24px; }
+.demo-selo { display: inline-block; background: #ffe27a; border-radius: 99px; padding: 2px 10px; font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+.demo h2 { font: 800 1.3rem/1.2 system-ui, sans-serif; margin-bottom: 8px; }
+.demo-msg { margin-top: 14px; background: #dcf8c6; border-radius: 14px 14px 4px 14px; padding: 12px 14px; white-space: pre-line; overflow-wrap: anywhere; }
+.demo-ok { margin-top: 18px; width: 100%; min-height: 48px; border: 0; border-radius: 99px; background: #161a2e; color: #fff; font-weight: 700; }
+@keyframes entra { from { opacity: 0; transform: scale(.95); } }
+
+.aviso { position: fixed; z-index: 40; left: 50%; bottom: 90px; width: max-content; max-width: calc(100% - 32px); transform: translate(-50%, 10px); opacity: 0; pointer-events: none; background: #161a2e; color: #fff; border-radius: 14px; padding: 12px 16px; font: 600 14px/1.4 system-ui, sans-serif; transition: opacity 200ms ease, transform 200ms cubic-bezier(.23,1,.32,1); }
+.aviso.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; transition-delay: 0s !important; }
+}
+
+/* ---------- desktop: o convite usa a largura da tela ---------- */
+@media (min-width: 900px) {
+  .tela { max-width: none; display: grid; grid-template-columns: minmax(24px, 1fr) minmax(0, 540px) minmax(0, 540px) minmax(24px, 1fr); align-content: start; }
+  .tela > * { grid-column: 2 / 4; min-width: 0; }
+  .tela > .topo { grid-column: 1 / -1; }
+}
